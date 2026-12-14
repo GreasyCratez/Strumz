@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "strumz",
+  "kind": "instrument",
+  "style": "synth",
+  "family": "Keys",
+  "tags": [
+    "strum",
+    "harp",
+    "chords",
+    "organ",
+    "rhythm-box",
+    "auto-bass",
+    "circuit-bent"
+  ],
+  "clap": [
+    "instrument",
+    "synthesizer",
+    "drum-machine",
+    "stereo"
+  ],
+  "vst3": "Instrument|Synth"
+}

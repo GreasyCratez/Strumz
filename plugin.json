@@ -1,0 +1,17 @@
+{
+  "name": "Strumz",
+  "manufacturer": "GreasyCratez",
+  "version": "0.1.0",
+  "format": "vst2",
+  "kind": "instrument",
+  "uid": "GFWp",
+  "numInputs": 0,
+  "numOutputs": 2,
+  "category": "Synth",
+  "file32": "VST/strumz-arm32.so",
+  "file64": "VST/strumz-arm64.so",
+  "description": "Strumz: a strum-harp instrument for the MPC. Hold a chord on the pads or the screen keys and sweep the strum plate or a Q-Link across it: every string is a chord tone, so it is always in tune. A soft chord organ, a rhythm box locked to the MPC clock and an auto bass play along. No samples: every sound is made on the MPC.",
+  "author": "GreasyCratez",
+  "url": "https://greasy.wtf",
+  "license": "MIT"
+}
