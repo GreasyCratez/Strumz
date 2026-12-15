@@ -2,8 +2,8 @@
   "schema": 1,
   "id": "strumz",
   "kind": "instrument",
-  "style": "synth",
-  "family": "Keys",
+  "style": "keys-organ",
+  "family": "Synth",
   "tags": [
     "strum",
     "chords",
