@@ -12,8 +12,10 @@ Not affiliated with or endorsed by the makers of any of them.
 
 Demo (made from the factory programs, nothing added after): [docs/demo/strumz-demo.mp3](docs/demo/strumz-demo.mp3)
 
-**Status:** 0.1.0 (2026-12-14): built and tested offline 2026-12-14 (DSP tests pass, host_sim PASS, skin checks pass in
-the SDK validator). Not installed on an MPC yet, not heard on one yet.
+**Status:** 0.2.0 (2026-12-14): the skin is now the instrument itself (an ivory strum harp, baked in Blender, with
+live keys, knobs and strum plate; sound and Q-Links unchanged). Built and tested offline 2026-12-14 (DSP tests pass,
+host_sim PASS, validator 0 errors / 0 warnings, desktop snapshot ok). Tried on an MPC Key 61 (firmware 3.10.1.12).
+First public release.
 
 ## Requirements
 
@@ -134,4 +136,5 @@ code; no samples are shipped.
 
 ## Changes
 
-* 0.1.0 (2026-12-14): first build.
+* 0.2.0 (2026-12-14): first public release. New skin: the strum harp itself (3D bake, chord keys in three rows of twelve). Skin only.
+* 0.1.0 (2026-12-14): first build (internal test build, never released).

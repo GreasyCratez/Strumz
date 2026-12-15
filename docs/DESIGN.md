@@ -71,8 +71,37 @@ Pluck voice does not jump out; low strings are trimmed a little so the stereo sp
 0.86 % of one desktop core in the busiest case (every string ringing, fast strums, 44.1 kHz); host_sim averages
 0.49 %. No allocation, locks or I/O in process(); tables are built when the plugin loads.
 
-## Look
+## Look (0.2.0, 2026-12-14: the instrument itself)
 
-A control panel, not a pedal: a warm charcoal deck, bone print and one accent colour (marigold) for whatever is lit.
-Choice lists are drawn as keys, never the MPC's menu overlay. The strum plate is a tall strip with octave lines; its
-marker is a 21-frame film strip (160 x 8064 px, under the 8192 px texture limit).
+The user asked for the skin to be a recreation of the iconic strum harp. Reference: `briefs/Strumz-ref/photo_front.png`
+(the small top view the user sent; kept out of this repo). Route: the handbook's 3D process, with one change that
+suits a wide instrument: the camera is orthographic and tilted 20 degrees, so every key and knob stays a rectangle on
+the screen while the front wall, the key fronts and the knob sides still show.
+
+| Part | The real instrument | Ours |
+|---|---|---|
+| Body | ivory plastic, a deep left half, a waisted neck, a round speaker end | the same silhouette, modelled and path-traced; flatter top edge so the controls fit 628 px |
+| Chord keys | three rows (major, minor, 7th) in fifths, legends beside the keys | three rows of twelve in fifths, legends on the caps (they must read at a glance on the screen); ivory, tan and butter rows |
+| Rhythm buttons | yellow and orange keys above the chord rows | pattern keys ivory, RHYTHM butter, BASS peach; the picked key glows amber |
+| Knobs | small ribbed knobs in a row | the family's lathe-turned ribbed knob in warm grey, in two Q-Link columns (house rule: vertical) |
+| Strum plate | a tall ribbed metal plate in a dark bezel | a steel plate with a rib for every string, octave ribs longer; the string under the finger glows |
+| Speaker | a field of holes in the round end | printed holes in a pressed frame |
+| Maker's marks | a blue leaning wordmark, a maker's badge | our own blue leaning "strumz" on an orange rule ending in a pick; the Greasy.wtf mark as the badge |
+
+Our spin, in one sentence: the same friendly ivory toy, with the keys that are sounding lit from inside.
+Nothing is copied: no maker's name, logo, lettering or artwork; the print is painted by `tools/face_paint.py`.
+
+How it is built: `tools/face_geom.py` (every position, shared), `tools/face_paint.py` (the flat prints and scene
+files), `tools/render_face.py` (Blender 5.1 bake, optional: results are checked in under `tools/chassis/`),
+`tools/make_skin.py` (cuts each key's ON picture out of the "every key lit" plate, draws the pointer and marker film
+strips, writes TUI.json). SOUND, RHYTHM and STRUM are plain panels of the same plastic through the same pipeline.
+After a layout change: `python tools/face_paint.py`, then `blender -b -P tools/render_face.py`, then the build
+(`make_skin.py` stops if the plates no longer match the layout).
+
+Q-Links: the same columns in the same order as 0.1.0 (`skins/Q-Links.json` is byte-identical). Only the chord keys
+changed shape, from three columns to three rows; they are one parameter, so the Q-Link column is unchanged.
+
+Parts reuse (handbook `design/asset-reuse.md`): the knob is the Howlz / Junkz lathe knob recoloured; the keys are new
+(switches are a known gap in the catalogue), aimed at the A-rated footswitches and LEDs: real geometry, lit from inside.
+
+Not checked yet: the look and the 51 x 44 px chord keys under a finger on the MPC's own screen.

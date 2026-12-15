@@ -37,7 +37,7 @@ def main():
     build = [sys.executable, os.path.join(SDK, "tools", "build.py"), PROJ]
     shutil.rmtree(os.path.join(PROJ, "skins"), ignore_errors=True)
     step("native build (parameter list for the skin)", build + ["--target", "native"])
-    step("skin: PLAY, SOUND, RHYTHM, STRUM, BENT",
+    step("skin: PLAY, SOUND, RHYTHM, STRUM, BENT (over the baked plates in tools/chassis)",
          [sys.executable, os.path.join(HERE, "make_skin.py"), os.path.join(PROJ, "build", "params.json"),
           os.path.join(PROJ, "skins"), "--preview", os.path.join(PROJ, "docs", "skin-preview")])
     step("LED glow: status LEDs read at a glance (led_glow.py)",
