@@ -70,7 +70,7 @@ _font_shim()
 PARAMS = ["Level", "Strum", "Chord", "Harp Vol", "Chord Vol", "Drum Vol", "Bass Vol", "Sustain", "Hold", "Rhythm",
           "Pattern", "Tempo", "Bass", "Harp Voice", "Chord Voice", "Harp Tone", "Chord Tone", "Vibrato", "Auto Strum",
           "Strum Rate", "Span", "Keys", "Chord Type", "Octave", "Pad Strum", "Roll", "Swing", "Width", "Clock", "Attack",
-          "Release", "Progression", "Sag", "Stutter", "Ratchet", "Crosstalk", "Crush", "Drift", "Plate", "Bend"]
+          "Release", "Progression", "Sag", "Stutter", "Ratchet", "Crosstalk", "Crush", "Drift", "Plate", "Bend", "Strum X"]
 P = {n: i for i, n in enumerate(PARAMS)}
 CHOICES = {}      # filled from build/params.json: every choice and bool parameter
 DEFAULTS = {}     # normalised defaults, for the previews
@@ -218,9 +218,15 @@ def knob_cell_def(w):
 
 
 def plate_def():
+    # The marker only shows the value; the XY pad on top (later = above) takes the touch and jumps to the finger, from
+    # wherever it comes down. A dragged knob would move the value from where it already was.
+    box = "0 0 %d %d" % (G.PLATE_W, G.PLATE_H)
+    marker = obj(("version", 2), ("imageType", "FilmStrip"), ("colour", "0"), ("image", "plate_marker.png"),
+                 ("numFrames", G.PLATE_FRAMES), ("handleName", "Data"))
+    pad = obj(("version", 1), ("xPositionHandle", H("Strum X")), ("yPositionHandle", "Data"), ("image", "plate_puck.png"))
     children = [focus_child(G.PLATE_W, G.PLATE_H),
-                entry("plate", "Knob", knob_filmstrip_data("plate_marker.png", G.PLATE_FRAMES, drag="Vertical"),
-                      "0 0 %d %d" % (G.PLATE_W, G.PLATE_H), "No", "Show", "Always")]
+                entry("plate", "Image", marker, box, "No", "Show", "Always"),
+                entry("pad", "XYPad", pad, box, "No", "Show", "Always")]
     return component_definition(acts(), children, "00000000")
 
 
@@ -402,6 +408,7 @@ def main():
 
     save("knob.png", pointer_strip())
     save("plate_marker.png", plate_marker_strip(G.PLATE_W, G.PLATE_H, G.PLATE_FRAMES))
+    save("plate_puck.png", Image.new("RGBA", (8, 8), (0, 0, 0, 0)))     # the XY pad draws nothing of its own
     laid = []
     for page in G.PAGES:
         wg, boxes = G.layout(page, CHOICES)

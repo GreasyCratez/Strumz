@@ -43,6 +43,8 @@ enum P
     kProg,            // chord memory: play a progression from the chord you hold, one chord a bar
     // --- BENT: the circuit-bent board, all inert while Bend is down -------------------------------------------------------
     kBSag, kBStutter, kBRatchet, kBCross, kBCrush, kBDrift, kBPlate, kBend,
+    // --- appended in 0.2.1 ------------------------------------------------------------------------------------------
+    kStrumX,          // where your finger is across the plate: the screen's XY pad needs a second value; no effect on sound
     kNumParams
 };
 
@@ -125,6 +127,7 @@ inline const ParamDef& paramDef(int i)
         { "b_drift", "Drift", Kind::Float, 0, 127, 0, nullptr, 0 },
         { "b_plate", "Plate", Kind::Choice, 0, SMZ_N(kChPlate) - 1, 0, kChPlate, SMZ_N(kChPlate) },
         { "b_bend", "Bend", Kind::Bool, 0, 1, 0, nullptr, 0 },
+        { "strumx", "Strum X", Kind::Float, 0, 127, 64, nullptr, 0 },
     };
     return defs[i];
 }

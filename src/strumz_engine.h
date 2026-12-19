@@ -245,7 +245,7 @@ public:
         autoIdx_ = 0; autoDir_ = 1;
         roll_ = RollState{};
         numPending_ = 0;
-        plateCount_ = 0; platePos_ = 0.0f; plateTarget_ = 0.0f; plateStep_ = 0.0f; plateCell_ = -1;
+        plateCount_ = 0; plateQuiet_ = 1 << 24; platePos_ = 0.0f; plateTarget_ = 0.0f; plateStep_ = 0.0f; plateCell_ = -1;
         wheelPos_ = -1.0f; wheelCell_ = -1;
         vibPh_ = 0; sag_ = 0.0f; wander_ = 0.0f; wanderTarget_ = 0.0f; wanderCount_ = 0;
         crushHold_ = 0; crushL_ = crushR_ = 0.0f;
@@ -298,13 +298,20 @@ public:
             plateCell_ = cellOf(pos01);
             return;
         }
-        // A jump of more than half the plate inside one block is a new touch, not a stroke: no glissando.
+        // A new touch somewhere else (the screen's pad jumps straight to the finger) sounds the string it lands on and
+        // nothing in between. It is a new touch when the jump is over half the plate, or when the plate had been still
+        // for a moment and the jump is 3 strings or more.
+        if (pos01 == plateTarget_) return;
+        const bool rested = plateQuiet_ >= (int)(fs_ * 0.08f);
+        plateQuiet_ = 0;
         const int c0 = cellOf(platePos_), c1 = cellOf(pos01);
-        if (std::abs(c1 - c0) > plateCount_ / 2 + 1)
+        const int jump = std::abs(c1 - c0);
+        if (jump > plateCount_ / 2 + 1 || (rested && jump >= 3))
         {
             platePos_ = plateTarget_ = pos01;
             plateCell_ = c1;
             plateStep_ = 0.0f;
+            pluckCell(c1, 1.0f);
             return;
         }
         plateTarget_ = pos01;
@@ -1130,6 +1137,7 @@ private:
             platePos_ = to;
             if (blockPos_ + len >= blockLen_) plateStep_ = 0.0f;
         }
+        if (plateQuiet_ < (1 << 24)) plateQuiet_ += len;
         clockChunk(len);
         // pad strums and rolls
         if (roll_.active)
@@ -1464,6 +1472,7 @@ private:
     // the plate
     int plateNotes_[kMaxPlate] = {};
     int plateCount_ = 0, plateCell_ = -1, wheelCell_ = -1;
+    int plateQuiet_ = 1 << 24;          // samples since the plate last moved
     float platePos_ = 0, plateTarget_ = 0, plateStep_ = 0, wheelPos_ = -1;
     RollState roll_{};
     Pending pending_[kMaxPending] = {};

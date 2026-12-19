@@ -179,15 +179,30 @@ int main()
         r.go(sec(0.6f), [&](int at) { r.e->setPlate(std::min(1.0f, (float)(at - 256) / (float)sec(0.5f)), false); });
         CHECK(r.e->plucks() - p0 == (uint32_t)(n - 1), "a full stroke plucked %u strings, wants %d", r.e->plucks() - p0, n - 1);
         // and back down in one 256-sample block (a fast flick) - still every string, no jump
-        r.e->setPlate(0.0f, false);
         const uint32_t p1 = r.e->plucks();
+        r.e->setPlate(0.0f, false);
         r.go(256);
-        CHECK(r.e->plucks() - p1 == 0u, "a far jump in one block glissed (%u plucks)", r.e->plucks() - p1);
+        CHECK(r.e->plucks() - p1 == 1u, "a far jump should pluck only the string it lands on (%u plucks)", r.e->plucks() - p1);
         // a medium flick across 6 strings inside one block
         r.e->setPlate(5.5f / (float)n, false);
         const uint32_t p2 = r.e->plucks();
         r.go(256);
         CHECK(r.e->plucks() - p2 == 5u, "a 6-string flick plucked %u", r.e->plucks() - p2);
+
+        // lifted at the top, finger comes back at the bottom and sweeps up: every string, the bottom one included
+        r.e->setPlate(1.0f, false);
+        r.go(sec(0.2f));
+        const uint32_t p3 = r.e->plucks();
+        const int t3 = (int)r.L.size();
+        r.go(sec(0.6f), [&](int at) { r.e->setPlate(std::min(1.0f, (float)(at - t3) / (float)sec(0.5f)), false); });
+        CHECK(r.e->plucks() - p3 == (uint32_t)n, "re-entry from the bottom plucked %u strings, wants %d", r.e->plucks() - p3, n);
+        // after a rest, a touch a few strings away sounds only that string
+        r.e->setPlate(1.5f / (float)n, true);
+        r.go(sec(0.2f));
+        const uint32_t p4 = r.e->plucks();
+        r.e->setPlate(5.5f / (float)n, false);
+        r.go(256);
+        CHECK(r.e->plucks() - p4 == 1u, "a new touch 4 strings away plucked %u", r.e->plucks() - p4);
 
         // pitch: pluck the 5th string alone and look for its note against the notes a semitone away
         for (int hv = 0; hv < 6; ++hv)

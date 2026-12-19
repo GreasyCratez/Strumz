@@ -86,7 +86,7 @@ public:
         for (int i = 0; i < kNumParams; ++i)
         {
             v[i] = get(i);
-            if (i != kStrum && v[i] != last_[i]) ++changed;
+            if (i != kStrum && i != kStrumX && v[i] != last_[i]) ++changed;
         }
         if (first_ || changed >= 3) load = true;
         engine_.set(toSettings(v));
@@ -149,7 +149,7 @@ public:
             case kTempo: std::snprintf(buf, sizeof buf, "%d BPM", iv); out = buf; return true;
             case kSpan: std::snprintf(buf, sizeof buf, iv == 1 ? "%d oct" : "%d octs", iv); out = buf; return true;
             case kOctave: std::snprintf(buf, sizeof buf, "%+d", iv); out = iv == 0 ? "0" : buf; return true;
-            case kStrum: case kHarpTone: case kChordTone: case kWidth: out = pct(v); return true;
+            case kStrum: case kStrumX: case kHarpTone: case kChordTone: case kWidth: out = pct(v); return true;
             case kSwing: out = iv <= 0 ? "Off" : pct(v); return true;
             case kBSag: case kBStutter: case kBRatchet: case kBCross: case kBCrush: case kBDrift:
                 out = iv <= 0 ? "Off" : pct(v); return true;
@@ -165,7 +165,7 @@ private:
         i.name = "Strumz";
         i.vendor = "GreasyCratez";
         i.uniqueId = MPC_FOURCC('G', 'F', 'W', 'p');   // == "uid" in plugin.json
-        i.version = 200;                                // 0.2.0
+        i.version = 201;                                // 0.2.1
         i.isInstrument = true;
         i.numInputs = 0;
         i.numOutputs = 2;

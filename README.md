@@ -12,7 +12,9 @@ Not affiliated with or endorsed by the makers of any of them.
 
 Demo (made from the factory programs, nothing added after): [docs/demo/strumz-demo.mp3](docs/demo/strumz-demo.mp3)
 
-**Status:** 0.2.0 (2026-12-14): the skin is now the instrument itself (an ivory strum harp, baked in Blender, with
+**Status:** 0.2.1 (2026-12-19): the strum plate jumps to your finger. Tried on an MPC Key 61 (firmware 3.11.0.12).
+
+0.2.0 (2026-12-14): the skin is now the instrument itself (an ivory strum harp, baked in Blender, with
 live keys, knobs and strum plate; sound and Q-Links unchanged). Built and tested offline 2026-12-14 (DSP tests pass,
 host_sim PASS, validator 0 errors / 0 warnings, desktop snapshot ok). Tried on an MPC Key 61 (firmware 3.10.1.12).
 First public release.
@@ -35,8 +37,9 @@ First public release.
 * **Pick a chord** with the 37 chord keys on the PLAY page (12 majors, 12 minors, 12 sevenths, in fifths from Db at the
   top, and OFF), or from the pads and keys. OFF stops the chord, the harp and the rhythm at once.
 * **Strum** with the tall plate on the PLAY page (low at the bottom, high at the top), with the first Q-Link of the
-  second column, or with the mod wheel (CC 1) on a MIDI keyboard. A slow sweep plays every string it crosses; a jump of
-  more than half the plate moves without playing, so you can start a new stroke anywhere.
+  second column, or with the mod wheel (CC 1) on a MIDI keyboard. The plate jumps to wherever your finger comes down, so
+  you can sweep off the top and come straight back in from the bottom. A sweep plays every string it crosses; putting
+  your finger down somewhere else plays just the string it lands on.
 * **Auto Strum** plays the plate for you in time (up, down, up and down, a roll, or random strings) at the note value
   set by **Strum Rate**. **Pad Strum** rolls the chord each time you press a pad.
 * **Hold** keeps the chord after you let go, the way the chord-hold button on the old strum harps does.
@@ -136,5 +139,8 @@ code; no samples are shipped.
 
 ## Changes
 
+* 0.2.1 (2026-12-18): the strum plate tracks your finger from where it touches (it was a drag control that moved from
+  where the cursor had been left). A new touch sounds the string it lands on. New parameter at the end, "Strum X"
+  (the finger's sideways position, needed by the screen control; it does not change the sound).
 * 0.2.0 (2026-12-14): first public release. New skin: the strum harp itself (3D bake, chord keys in three rows of twelve). Skin only.
 * 0.1.0 (2026-12-14): first build (internal test build, never released).
