@@ -12,7 +12,7 @@ Not affiliated with or endorsed by the makers of any of them.
 
 Demo (made from the factory programs, nothing added after): [docs/demo/strumz-demo.mp3](docs/demo/strumz-demo.mp3)
 
-**Status:** 0.2.1 (2026-12-19): the strum plate jumps to your finger. Tried on an MPC Key 61 (firmware 3.11.0.12).
+**Status:** 0.2.2 (2026-12-21) only adds the Sounds mode tile and Track Edit icon to 0.2.1, which was tried on an MPC Key 61 (firmware 3.11.0.12); 0.2.2 itself has not been on an MPC. 0.2.1 (2026-12-19): the strum plate jumps to your finger.
 
 0.2.0 (2026-12-14): the skin is now the instrument itself (an ivory strum harp, baked in Blender, with
 live keys, knobs and strum plate; sound and Q-Links unchanged). Built and tested offline 2026-12-14 (DSP tests pass,
@@ -139,6 +139,7 @@ code; no samples are shipped.
 
 ## Changes
 
+* 0.2.2 (2026-12-21): Sounds mode tile and Track Edit icon added. Sound, parameters and Q-Links unchanged. 0.2.2 only adds the tile and icon to 0.2.1, which was tested on the MPC Key 61.
 * 0.2.1 (2026-12-18): the strum plate tracks your finger from where it touches (it was a drag control that moved from
   where the cursor had been left). A new touch sounds the string it lands on. New parameter at the end, "Strum X"
   (the finger's sideways position, needed by the screen control; it does not change the sound).
